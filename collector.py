@@ -132,7 +132,7 @@ async def collect_tribunal(tribunal_code: str, start_year: int = None, end_year:
     tab = browser.main_tab
 
     # Initial navigation to solve DataDome
-    await tab.get("https://www.canlii.org/fr/qc/qcca/")
+    await tab.get("https://www.canlii.org/qc/qcca/")
     print("Waiting 5s for initial DataDome challenge...")
     for i in range(5, 0, -1):
         await asyncio.sleep(1)

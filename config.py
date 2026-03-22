@@ -8,7 +8,7 @@ DASHBOARD_PORT = 5053
 TRIBUNALS = {
     "ca": {
         "name": "Cour d'appel du Qu\u00e9bec",
-        "url_pattern": "https://www.canlii.org/fr/qc/qcca/nav/date/{year}_{month}",
+        "url_pattern": "https://www.canlii.org/qc/qcca/nav/date/{year}_{month}",
         "case_selector": 'a[href*="/doc/"]',
         "show_more_selector": "span.showMoreResults",
         "year_range": (1986, 2026),

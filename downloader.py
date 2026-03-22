@@ -16,7 +16,7 @@ from vpn import (
     set_vpn_mode,
 )
 
-TRIBUNAL_URL = "https://www.canlii.org/fr/qc/qcca/"
+TRIBUNAL_URL = "https://www.canlii.org/qc/qcca/"
 
 
 def download_batch(page, cases: list, db_path: str) -> tuple[int, int, bool]:

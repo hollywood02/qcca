@@ -27,7 +27,7 @@ from vpn import (
 )
 
 BATCH_SIZE = 18  # how many to fetch from DB per query
-TRIBUNAL_URL = "https://www.canlii.org/fr/qc/qcca/"
+TRIBUNAL_URL = "https://www.canlii.org/qc/qcca/"
 
 
 def detect_and_solve_captcha(page, solver, max_attempts=3, force=False) -> bool:

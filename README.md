@@ -15,8 +15,8 @@ Coverage: **1986 to present** (~40 years of Court of Appeal decisions).
 
 ### URL patterns
 
-- Monthly listing: `https://www.canlii.org/fr/qc/qcca/nav/date/{year}_{month}`
-- Case PDF: `https://www.canlii.org/fr/qc/qcca/doc/2022/2022qcca617/2022qcca617.pdf`
+- Monthly listing: `https://www.canlii.org/qc/qcca/nav/date/{year}_{month}`
+- Case PDF: `https://www.canlii.org/qc/qcca/doc/2022/2022qcca617/2022qcca617.pdf`
 
 ---
 
@@ -267,6 +267,7 @@ Make sure `.ovpn` files are in `../configs/` (one directory above the repo root)
 ### "VPN not active — still on real IP"
 
 - Check that ProtonVPN desktop app is NOT running (the scraper kills it automatically, but verify)
+- **ProtonVPN WireGuard system extension**: Even after quitting the ProtonVPN app, its WireGuard system extension (`ch.protonvpn.mac.WireGuard-Extension`) can keep running as root and hold the default route on a `utun` interface. This prevents OpenVPN from redirecting traffic. The scraper now kills this extension automatically, but if you see `unable to redirect IPv4 default gateway` in OpenVPN logs, run: `sudo killall -9 ch.protonvpn.mac.WireGuard-Extension`
 - Verify your `.ovpn` configs are valid: `sudo /opt/homebrew/sbin/openvpn --config ../configs/some-server.ovpn --auth-user-pass ../configs/proton-creds.txt`
 - Check `proton-creds.txt` has your **OpenVPN/IKEv2 username** (not your Proton account email)
 

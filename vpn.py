@@ -293,12 +293,26 @@ def vpn_down(conf: str):
 
 
 def kill_protonvpn_app():
-    """Kill the ProtonVPN desktop app to prevent it from auto-connecting."""
+    """Kill the ProtonVPN desktop app and its WireGuard system extension."""
     for proc_name in ["ProtonVPN", "ProtonVPNAgent", "ProtonVPN OpenVPN"]:
         subprocess.run(["killall", proc_name], capture_output=True, timeout=5)
+    # Kill ProtonVPN's WireGuard system extension (runs as root, holds default route)
+    try:
+        subprocess.run(["sudo", "-n", "killall", "-9",
+                         "ch.protonvpn.mac.WireGuard-Extension"],
+                        capture_output=True, timeout=5)
+    except (subprocess.TimeoutExpired, Exception):
+        pass
     # Also kill any IKEv2/IPsec VPN connections the app may have established
     try:
         subprocess.run(["sudo", "-n", "killall", "-9", "nesessionmanager"],
+                        capture_output=True, timeout=5)
+    except (subprocess.TimeoutExpired, Exception):
+        pass
+    # Remove any leftover utun routes from the ProtonVPN WireGuard extension
+    try:
+        subprocess.run(["sudo", "-n", "route", "-n", "delete", "default",
+                         "-ifscope", "utun8"],
                         capture_output=True, timeout=5)
     except (subprocess.TimeoutExpired, Exception):
         pass
